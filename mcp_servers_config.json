@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "vision_engine": {
+      "command": "python",
+      "args": ["-m", "picoclaw_vision_server"],
+      "description": "提供基于 Qwen-VL 的屏幕语义分析和坐标提取能力"
+    },
+    "gui_node": {
+      "command": "python",
+      "args": ["-m", "picoclaw_gui_server"],
+      "description": "提供物理鼠标、键盘控制以及屏幕截图能力"
+    },
+    "browser_node": {
+      "command": "node",
+      "args": ["src/mcp_servers/browser_server.js"],
+      "description": "提供基于 DOM 的无头浏览器自动化能力"
+    }
+  }
+}

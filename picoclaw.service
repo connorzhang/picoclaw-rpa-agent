@@ -1,0 +1,14 @@
+[Unit]
+Description=PicoClaw RPA Agent
+After=network.target
+
+[Service]
+Type=simple
+# User-level systemd does not need the 'User=' directive
+WorkingDirectory=/home/user/picoclaw-rpa-agent
+ExecStart=/home/user/picoclaw-rpa-agent/picoclaw gateway
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

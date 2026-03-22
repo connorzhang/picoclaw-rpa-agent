@@ -1,0 +1,52 @@
+# PicoClaw Configuration File
+# 适用于您的 192.168.88.152 环境
+
+# ----------------------------------------
+# 1. 基础服务配置
+# ----------------------------------------
+server:
+  host: "0.0.0.0"
+  port: 18789           # 您的反代端口
+  cors_allowed_origins: ["*"] # 允许您的 oc.rry.net 域名跨域访问
+
+# ----------------------------------------
+# 2. 模型路由配置 (轻重分离)
+# ----------------------------------------
+providers:
+  - name: "ollama"
+    type: "ollama"
+    api_key: ""
+    base_url: "http://localhost:11434" # 由于 PicoClaw 和 Ollama 部署在同一台机器
+    models:
+      - name: "qwen2.5:14b"
+      - name: "qwen2.5-vl"
+
+# 模型路由规则
+model_routing:
+  # 默认的文本思考模型 (逻辑规划极强)
+  default: "qwen2.5:14b"
+  
+  # 当收到图片时(视觉管线)，自动切换到此模型
+  vision: "qwen2.5-vl"
+
+# ----------------------------------------
+# 3. 记忆系统配置
+# ----------------------------------------
+memory:
+  type: "jsonl"
+  file_path: "./data/memory.jsonl"
+  max_context_turns: 10
+
+# ----------------------------------------
+# 4. MCP (Model Context Protocol) 插件挂载
+# ----------------------------------------
+mcp_servers:
+  # 挂载我们刚刚写的 Python GUI 控制器
+  - name: "gui_node"
+    command: "python3"
+    args: ["./src/mcp_servers/gui_server.py"]
+    
+  # 挂载我们刚刚写的 Node.js 浏览器控制器
+  - name: "browser_node"
+    command: "node"
+    args: ["./src/mcp_servers/browser_server.js"]
